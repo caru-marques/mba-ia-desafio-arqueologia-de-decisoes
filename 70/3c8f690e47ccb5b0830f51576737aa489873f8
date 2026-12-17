@@ -1,0 +1,21 @@
+docs/adrs/PLANO-IMPLEMENTACAO.md
+  s_519055be7b2d6a::t_d88a1fcd4b4d04 170-174
+docs/HLD.md
+  s_519055be7b2d6a::t_0ff53dcd12b601 1-212
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "703c8f690e47ccb5b0830f51576737aa489873f8",
+  "prompts": {},
+  "sessions": {
+    "s_519055be7b2d6a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a74ed524-0db1-475e-bc36-47362b5fc46f",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
