@@ -16,7 +16,6 @@ Esta página substitui o enunciado original (o link está no fim) e conta **como
 | **Índice das ADRs** | [`docs/adrs/README.md`](docs/adrs/README.md) | lista completa, linha do tempo, grafo Mermaid e os candidatos descartados pela regra dos 3 Es |
 | **HLD do estado atual** | [`docs/HLD.md`](docs/HLD.md) | retrato do sistema no HEAD, nas dez seções do curso |
 | **C4 (níveis 1–3)** | [`docs/c4/`](docs/c4/) | `horalis-c1.puml`, `horalis-c2.puml`, `horalis-c3.puml` na biblioteca C4 do PlantUML |
-| **Plano de implementação** | [`docs/adrs/PLANO-IMPLEMENTACAO.md`](docs/adrs/PLANO-IMPLEMENTACAO.md) | artefato intermediário (não avaliado) com o mapa de decisões e os checklists por fase |
 
 O único arquivo fora de `docs/` que mudou em relação ao base é este `README.md`. O código, a configuração, os testes e os rastros ficaram exatamente como vieram.
 
@@ -41,7 +40,7 @@ Segui uma ordem que vai do **provar a base** para o **retratar o hoje**, sempre 
 
 **Fase 0 — Preparação.** Fork público e clone completo (sem `--depth`); confirmei 163 commits a partir de abril/2019 e que o último commit do base (`683762f`) é ancestral da `main`.
 
-**Fase 1 — Investigação.** Li as fontes nesta ordem: `contexto/LEIA-ME.md` (o aviso de que o material é incompleto e falado de memória), `docs/ARQUITETURA.md` (o retrato de 2019, já sabendo que estava desatualizado), o postmortem de 2022, e os rastros de `contexto/` (atas, e-mail da DPO, os dois canais do Slack). Só então li o **código no HEAD** (`app/`, `config/`, `routes/`, `database/migrations/`, `docker-compose.yml`, `composer.json`) e varri o histórico com `git log --oneline --reverse` e `git log -- <arquivo>`. Cruzei cada decisão candidata com dois eixos — *o que o histórico prova* e *o que os rastros explicam* — e montei o mapa (seção 9 do plano), classificando cada candidata em **vira ADR / não pedia ADR / é bug ou feature**.
+**Fase 1 — Investigação.** Li as fontes nesta ordem: `contexto/LEIA-ME.md` (o aviso de que o material é incompleto e falado de memória), `docs/ARQUITETURA.md` (o retrato de 2019, já sabendo que estava desatualizado), o postmortem de 2022, e os rastros de `contexto/` (atas, e-mail da DPO, os dois canais do Slack). Só então li o **código no HEAD** (`app/`, `config/`, `routes/`, `database/migrations/`, `docker-compose.yml`, `composer.json`) e varri o histórico com `git log --oneline --reverse` e `git log -- <arquivo>`. Cruzei cada decisão candidata com dois eixos — *o que o histórico prova* e *o que os rastros explicam* — e montei o mapa de decisões candidatas, classificando cada candidata em **vira ADR / não pedia ADR / é bug ou feature**.
 
 **Fase 2 — ADRs.** Escrevi as 14 ADRs em MADR, em ordem cronológica, cada uma com evidência (pelo menos um hash + um caminho) e com as relações nas duas pontas. Onde a fonte não respondia o porquê, marcou **Needs Input**; onde as fontes divergiam, registrei a **divergência** e a fonte adotada.
 
@@ -53,7 +52,7 @@ Segui uma ordem que vai do **provar a base** para o **retratar o hoje**, sempre 
 
 **Fase 6 — Este README.** A história do processo.
 
-**Fase 7 (a fazer)** — reproduzir exatamente o fluxo do avaliador antes de entregar.
+**Fase 7 — Verificação final.** Reproduzi o fluxo do avaliador (restrições, metadados, hashes/caminhos, cobertura, índice, HLD, C4 e README) antes de entregar.
 
 ---
 
@@ -138,7 +137,6 @@ Além desses, houve duas divergências entre fontes que **não eram erro da IA**
 2. **`docs/adrs/ADR-*.md`** — em ordem numérica; as que têm status `Superseded` (002 e 003) fazem mais sentido lidas junto com as que as substituem (011 e 004).
 3. **`docs/HLD.md`** — o retrato do sistema **hoje**, ligando cada escolha vigente à sua ADR.
 4. **`docs/c4/`** — C1 → C2 → C3, o mesmo sistema do HLD visto de fora para dentro.
-5. **`docs/adrs/PLANO-IMPLEMENTACAO.md`** — opcional: o mapa de decisões e os checklists por fase, para quem quiser ver o rascunho do raciocínio.
 
 ---
 

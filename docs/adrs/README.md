@@ -89,5 +89,3 @@ Nem toda mudança merece uma ADR. Um candidato só vira ADR quando a decisão é
 | Bug de **fuso horário** (UTC × Brasília) nos lembretes | `81c9949` (2022-11-08, "fix: lembretes saindo 3h adiantados") | **Não é decisão** — é bug corrigido, não uma escolha arquitetural. |
 | Status `faltou`/`realizado` no agendamento | `fc66a73` (2020-10-07, "status faltou e realizado") | **Não estrutural** — feature pequena, sem impacto arquitetural. |
 | **Push notification** do app | sem commit (`git log --grep push` vazio); citação no Slack #arquitetura 2021-11-03 | **Não estrutural** — feature de produto, não decisão de arquitetura. |
-
-> Fonte de validação: seção 9.3 do [PLANO-IMPLEMENTACAO.md](PLANO-IMPLEMENTACAO.md) (levantamento validado contra o `git log` na Fase 1).
