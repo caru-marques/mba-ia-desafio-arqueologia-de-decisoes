@@ -85,26 +85,74 @@
 
 ### 3.1 Padrão e formato (vale para cada ADR)
 
-- [ ] Formato **MADR** (seções com os nomes do MADR ou títulos equivalentes em português).
-- [ ] Nome `ADR-NNN-titulo-em-kebab-case.md`, numeração a partir de `001`, **sem buracos**, em **ordem cronológica** das datas (decisões do mesmo dia podem vir em qualquer ordem).
-- [ ] Cada ADR trata de **uma única decisão** (uma ADR que junta duas decisões conta como uma só na cobertura).
-- [ ] Metadados com **status** (Proposed, Accepted, Rejected, Deprecated ou Superseded) e **data** no formato `AAAA-MM-DD`.
-- [ ] A **data é a da decisão**, sustentada por um commit ou rastro citado na própria ADR, e cai na janela da decisão (do primeiro registro nas fontes até o último commit que a implementa).
-- [ ] Quando há relação com outra ADR, usar os termos **supersedes / superseded by / amends / amended by / depends on / relates to**, **com link** para a outra ADR.
-- [ ] Corpo com: **contexto**, **opções consideradas**, **decisão**, **consequências** (positivas e negativas).
-- [ ] **Evidências**: pelo menos **um hash de commit** + **um caminho de arquivo** e, quando houver, o(s) rastro(s) de onde saiu o "porquê".
-- [ ] Motivos, alternativas e consequências vêm **das fontes**.
-- [ ] O que as fontes não respondem → marcar **Needs Input**, dizendo o que falta saber.
-- [ ] Quando as fontes divergem sobre o motivo → registrar a **divergência** e dizer qual fonte foi adotada **e por quê**.
+- [x] Formato **MADR** (seções com os nomes do MADR ou títulos equivalentes em português).
+- [x] Nome `ADR-NNN-titulo-em-kebab-case.md`, numeração a partir de `001`, **sem buracos**, em **ordem cronológica** das datas (decisões do mesmo dia podem vir em qualquer ordem).
+- [x] Cada ADR trata de **uma única decisão** (uma ADR que junta duas decisões conta como uma só na cobertura).
+- [x] Metadados com **status** (Proposed, Accepted, Rejected, Deprecated ou Superseded) e **data** no formato `AAAA-MM-DD`.
+- [x] A **data é a da decisão**, sustentada por um commit ou rastro citado na própria ADR, e cai na janela da decisão (do primeiro registro nas fontes até o último commit que a implementa).
+- [x] Quando há relação com outra ADR, usar os termos **supersedes / superseded by / amends / amended by / depends on / relates to**, **com link** para a outra ADR.
+- [x] Corpo com: **contexto**, **opções consideradas**, **decisão**, **consequências** (positivas e negativas).
+- [x] **Evidências**: pelo menos **um hash de commit** + **um caminho de arquivo** e, quando houver, o(s) rastro(s) de onde saiu o "porquê".
+- [x] Motivos, alternativas e consequências vêm **das fontes**.
+- [x] O que as fontes não respondem → marcar **Needs Input**, dizendo o que falta saber.
+- [x] Quando as fontes divergem sobre o motivo → registrar a **divergência** e dizer qual fonte foi adotada **e por quê**.
+
+#### Resultado (sessão 3.1) — 2026-12-17
+
+14 ADRs escritas em `docs/adrs/ADR-*.md`, todas no padrão MADR, em ordem cronológica:
+
+| # | Arquivo | Status | Data |
+|---|---------|--------|------|
+| 001 | [ADR-001-monolito-laravel-blade.md](ADR-001-monolito-laravel-blade.md) | Accepted | 2019-04-02 |
+| 002 | [ADR-002-tenancy-schema-por-clinica.md](ADR-002-tenancy-schema-por-clinica.md) | Superseded | 2019-04-02 |
+| 003 | [ADR-003-lembretes-email-sincrono-cron.md](ADR-003-lembretes-email-sincrono-cron.md) | Superseded | 2019-06-03 |
+| 004 | [ADR-004-fila-notificacoes-redis-worker.md](ADR-004-fila-notificacoes-redis-worker.md) | Accepted | 2020-02-12 |
+| 005 | [ADR-005-canal-lembrete-sms-twilio.md](ADR-005-canal-lembrete-sms-twilio.md) | Accepted | 2020-03-10 |
+| 006 | [ADR-006-api-rest-v1-sanctum.md](ADR-006-api-rest-v1-sanctum.md) | Accepted | 2021-02-17 |
+| 007 | [ADR-007-migracao-vps-aws.md](ADR-007-migracao-vps-aws.md) | Accepted | 2021-06-07 |
+| 008 | [ADR-008-anexos-s3-url-preassinada.md](ADR-008-anexos-s3-url-preassinada.md) | Accepted | 2021-08-10 |
+| 009 | [ADR-009-sessoes-redis.md](ADR-009-sessoes-redis.md) | Accepted | 2021-08-10 |
+| 010 | [ADR-010-criptografia-campo-cpf-hash.md](ADR-010-criptografia-campo-cpf-hash.md) | Accepted | 2022-05-04 |
+| 011 | [ADR-011-tenancy-schema-unico-tenant-id.md](ADR-011-tenancy-schema-unico-tenant-id.md) | Accepted | 2022-05-20 |
+| 012 | [ADR-012-busca-scout-meilisearch.md](ADR-012-busca-scout-meilisearch.md) | Rejected | 2023-06-06 |
+| 013 | [ADR-013-upgrade-laravel-10-php-82.md](ADR-013-upgrade-laravel-10-php-82.md) | Accepted | 2023-07-05 |
+| 014 | [ADR-014-whatsapp-canal-principal.md](ADR-014-whatsapp-canal-principal.md) | Accepted | 2023-09-12 |
+
+> **Ajuste de numeração em relação à hipótese da seção 9.4:** a candidata "busca Scout/Meilisearch" (seção 9.2, que vira ADR `Rejected`) entrou como ADR-012, e a ordem WhatsApp/Laravel foi corrigida para respeitar a regra de **ordem cronológica** da seção 3.1 (Laravel 10 = 2023-07 antes de WhatsApp = 2023-09). A seção 9.4 ainda usa a numeração antiga (WhatsApp=012, Laravel=013); reconciliar ao montar o índice na Fase 3.
 
 ### 3.2 Checklist de cobertura do conjunto
 
-- [ ] Total de ADRs entre **8 e 16** (arquivos `ADR-*.md` diretamente em `docs/adrs/`).
-- [ ] Cobrir **pelo menos 8** das decisões arquiteturais da lista do avaliador (a lista é oculta — a cobertura vem de ter investigado todas as decisões detectáveis nas fontes).
-- [ ] Nenhuma ADR, em nenhum status, registra um caso que os critérios do curso apontam como **não-matéria de ADR** (esses vão para a lista de descartados do índice).
-- [ ] Relações de **substituição/emenda/dependência** sustentadas pelas fontes estão registradas com link, nas **duas** ADRs de cada par, e a ADR substituída tem status **Superseded**.
-- [ ] Onde as fontes não respondem o porquê/as alternativas, há **Needs Input** em vez de resposta inventada.
-- [ ] Onde as fontes divergem sobre o motivo, a **divergência** está registrada com justificativa da fonte adotada.
+- [x] Total de ADRs entre **8 e 16** (arquivos `ADR-*.md` diretamente em `docs/adrs/`).
+- [x] Cobrir **pelo menos 8** das decisões arquiteturais da lista do avaliador (a lista é oculta — a cobertura vem de ter investigado todas as decisões detectáveis nas fontes).
+- [x] Nenhuma ADR, em nenhum status, registra um caso que os critérios do curso apontam como **não-matéria de ADR** (esses vão para a lista de descartados do índice).
+- [x] Relações de **substituição/emenda/dependência** sustentadas pelas fontes estão registradas com link, nas **duas** ADRs de cada par, e a ADR substituída tem status **Superseded**.
+- [x] Onde as fontes não respondem o porquê/as alternativas, há **Needs Input** em vez de resposta inventada.
+- [x] Onde as fontes divergem sobre o motivo, a **divergência** está registrada com justificativa da fonte adotada.
+
+#### Resultado (sessão 3.2) — 2026-12-17
+
+Conferência do conjunto (todas as 6 verificações passam):
+
+| Verificação | Resultado |
+|-------------|-----------|
+| Quantidade | ✅ **14 ADRs** (11 Accepted, 1 Rejected, 2 Superseded) — dentro de 8–16 |
+| Cobertura mínima | ✅ 14 decisões cobertas (13 da tabela 9.1 + Scout/Meilisearch da 9.2) — acima do mínimo de 8 |
+| Sem "não-matéria" nas ADRs | ✅ nenhuma ADR corresponde a um candidato da lista 9.3 (Pint, microsserviço, GraphQL, composer.lock, bug de fuso, status do agendamento, push notification) |
+| Relações bidirecionais | ✅ 7 pares, todos com link nas **duas** pontas e a substituída **Superseded** (ver matriz abaixo) |
+| Needs Input | ✅ aplicado onde a fonte não responde: ADR-003 (alternativas), ADR-007 (porquê/alternativas), ADR-013 (porquê/alternativas) |
+| Divergências | ✅ registradas com fonte adotada e justificativa: ADR-001 (datas ata×commit), ADR-006 (GraphQL×REST), ADR-011 (motivo da unificação: ata×CEO) |
+
+**Matriz de relações (as duas pontas conferidas):**
+
+| Par | Sentido A | Sentido B | Status da substituída |
+|-----|-----------|-----------|----------------------|
+| 002 ↔ 011 | ADR-002 *superseded by* 011 | ADR-011 *supersedes* 002 | ADR-002 = Superseded ✅ |
+| 003 ↔ 004 | ADR-003 *superseded by* 004 | ADR-004 *supersedes* 003 | ADR-003 = Superseded ✅ |
+| 004 ↔ 005 | *relates to* 005 | *relates to* 004 | — |
+| 005 ↔ 014 | ADR-005 *amended by* 014 | ADR-014 *amends* 005 | — |
+| 002 ↔ 006 | ADR-006 *depends on* 002 | ADR-002 declara a dependência | — |
+| 010 ↔ 011 | ADR-011 *depends on* 010 | ADR-010 declara a dependência | — |
+| 007 ↔ 008/009 | *relates to* 008 e 009 | 008 e 009 *relate to* 007 | — |
 
 ---
 
