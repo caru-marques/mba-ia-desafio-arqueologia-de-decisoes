@@ -1,0 +1,50 @@
+docs/adrs/ADR-008-anexos-s3-url-preassinada.md
+  s_99914d467ca03a::t_771af353e931b2 1-45
+docs/adrs/ADR-005-canal-lembrete-sms-twilio.md
+  s_99914d467ca03a::t_7c6732c3d25140 1-50
+docs/adrs/ADR-009-sessoes-redis.md
+  s_99914d467ca03a::t_94971385b68289 1-43
+docs/adrs/ADR-003-lembretes-email-sincrono-cron.md
+  s_99914d467ca03a::t_e3ae2f581bec3f 1-38
+docs/adrs/ADR-001-monolito-laravel-blade.md
+  s_99914d467ca03a::t_f7fb8c5cb18707 1-39,41-47
+  s_99914d467ca03a::t_e11008c52606e2 40
+docs/adrs/ADR-012-busca-scout-meilisearch.md
+  s_99914d467ca03a::t_603bca8fc98d1d 1-45
+docs/adrs/ADR-002-tenancy-schema-por-clinica.md
+  s_99914d467ca03a::t_093239b50847ee 1-47
+docs/adrs/ADR-014-whatsapp-canal-principal.md
+  s_99914d467ca03a::t_61fb4921cce6d0 1-50
+docs/adrs/ADR-007-migracao-vps-aws.md
+  s_99914d467ca03a::t_644861fc2f2c4c 1-40
+docs/adrs/ADR-010-criptografia-campo-cpf-hash.md
+  s_99914d467ca03a::t_2523c8a58aa151 1-47
+docs/adrs/ADR-013-upgrade-laravel-10-php-82.md
+  s_99914d467ca03a::t_b1dde2deffc8d8 1-37
+docs/adrs/ADR-006-api-rest-v1-sanctum.md
+  s_99914d467ca03a::t_391c58704aeaa7 1-51,53-56
+  s_99914d467ca03a::t_4d155515797865 52
+docs/adrs/PLANO-IMPLEMENTACAO.md
+  s_99914d467ca03a::t_7f792003b2b5df 88-121
+  s_99914d467ca03a::t_5d7517a5ab243a 125-155
+docs/adrs/ADR-011-tenancy-schema-unico-tenant-id.md
+  s_99914d467ca03a::t_f34e3a5bfd7a33 1-58
+docs/adrs/ADR-004-fila-notificacoes-redis-worker.md
+  s_99914d467ca03a::t_192322c90f68a6 1-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "523ec07042280da47eaa2fe39750361ff60f21d4",
+  "prompts": {},
+  "sessions": {
+    "s_99914d467ca03a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "41c91d53-12c4-44b2-b18b-4d5934db4ba5",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
