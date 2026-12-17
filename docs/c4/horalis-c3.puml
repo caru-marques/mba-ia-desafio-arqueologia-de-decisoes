@@ -1,0 +1,61 @@
+' C4 — Nível 3 (Componentes) — container "app" (Laravel) — retrato do HEAD
+' Fonte: app/ (Controllers, Middleware, Models, Jobs, Commands, Lembretes, Tenancy, Criptografia, Agenda, Anexos), routes/, docs/HLD.md.
+' Jobs e Commands executam nos contêineres worker/scheduler (mesmo código Laravel).
+@startuml horalis-c3
+!include <C4/C4_Component>
+
+title Diagrama de Componentes (C3) — container app (Laravel)
+
+LAYOUT_TOP_DOWN()
+SHOW_LEGEND()
+
+Container(app, "app", "PHP 8.2 + Laravel 10", "Monolito Laravel (PHP-FPM).")
+Container(worker, "worker", "PHP 8.2 + Laravel Queue", "Executa jobs da fila notificacoes.")
+Container(scheduler, "scheduler", "PHP 8.2 + Laravel Scheduler", "Executa lembretes:enfileirar a cada 10 minutos.")
+
+ContainerDb(postgres, "postgres", "PostgreSQL 16.15", "Banco relacional (tenant_id).")
+ContainerDb(redis, "redis", "Redis 7.2", "Cache, sessão e fila.")
+ContainerDb(s3, "s3", "S3 (dev: s3mock)", "Anexos.")
+
+System_Ext(whatsapp, "Meta WhatsApp Cloud API", "Envio de lembretes.")
+System_Ext(twilio, "Twilio", "SMS de fallback.")
+
+Container_Boundary(app, "app — componentes do Laravel") {
+    Component(middleware, "Middleware HTTP", "Laravel Middleware", "IdentificarTenant, sessão (Redis), VerifyCsrfToken, TrustProxies, throttle.")
+    Component(controllers_web, "Controllers web (painel)", "PHP + Blade", "Agenda, Agendamento, Paciente, Profissional, ListaEspera, Anexo, Login.")
+    Component(controllers_api, "Controllers API /api/v1", "PHP + Sanctum", "AuthController (token), HorarioController, AgendamentoController.")
+
+    Component(models, "Models (Eloquent)", "PHP / Eloquent", "Tenant, User, Paciente, Profissional, Servico, Disponibilidade, Bloqueio, Agendamento, Anexo, ListaEspera.")
+    Component(tenancy, "Tenancy", "PHP", "TenantContext, TenantScope, BelongsToTenant (escopo global por tenant_id).")
+    Component(agenda, "Agenda / Disponibilidade", "PHP", "Horários livres, conflitos, feriados e bloqueios.")
+    Component(anexos, "Anexos / ArmazenamentoAnexos", "PHP", "Grava em S3 e gera URL pré-assinada (10 min).")
+    Component(criptografia, "Criptografia / HashCpf", "PHP", "HMAC-SHA256 do CPF (cpf_hash) para busca exata.")
+
+    Component(lembretes, "Lembretes / FabricaDeCanais", "PHP", "CanalComFallback [whatsapp, sms]; LogCanal quando driver=log.")
+    Component(commands, "Commands", "PHP / Artisan", "EnfileirarLembretes, CriptografarDadosPacientes, RelatorioFaltas.")
+    Component(jobs, "Jobs", "PHP / Laravel Queue", "EnviarLembreteAgendamento (tries=3, backoff).")
+}
+
+Rel(middleware, tenancy, "Resolve tenant e define TenantContext")
+Rel(tenancy, models, "Aplica escopo global (tenant_id)")
+Rel(controllers_web, middleware, "Painel autenticado (sessão + tenant)")
+Rel(controllers_api, middleware, "API autenticada (Sanctum + tenant + throttle)")
+Rel(controllers_web, models, "Lê/grava")
+Rel(controllers_api, models, "Lê/grava")
+Rel(models, postgres, "SQL")
+
+Rel(controllers_web, agenda, "Calcula horários livres")
+Rel(controllers_web, anexos, "Upload e download")
+Rel(controllers_web, criptografia, "Busca por CPF (cpf_hash)")
+Rel(anexos, s3, "Grava anexo / URL pré-assinada", "S3 API")
+
+Rel(scheduler, commands, "Executa lembretes:enfileirar")
+Rel(commands, postgres, "Lê agendamentos por tenant", "SQL")
+Rel(commands, redis, "Despacha jobs", "Redis")
+Rel(worker, jobs, "Executa EnviarLembreteAgendamento")
+Rel(jobs, redis, "Consome fila notificacoes", "Redis")
+Rel(jobs, lembretes, "Resolve canal (CanalComFallback)")
+Rel(lembretes, whatsapp, "Envia lembrete", "Cloud API v18.0")
+Rel(lembretes, twilio, "Envia SMS (fallback)", "API Twilio")
+
+@enduml

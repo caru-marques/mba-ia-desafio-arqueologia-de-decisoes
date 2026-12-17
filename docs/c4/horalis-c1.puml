@@ -1,0 +1,28 @@
+' C4 — Nível 1 (Contexto) — Horalis (retrato do HEAD)
+' Fonte de verdade: código no HEAD + docs/HLD.md. Não mostra o que deixou de existir.
+@startuml horalis-c1
+!include <C4/C4_Context>
+
+title Diagrama de Contexto (C1) — Horalis (estado atual)
+
+LAYOUT_TOP_DOWN()
+SHOW_LEGEND()
+
+Person(recepcao, "Recepção e profissionais", "Equipe da clínica: agenda, agendamentos, pacientes, profissionais, lista de espera e anexos.")
+Person(paciente, "Paciente", "Paciente da clínica, pelo aplicativo móvel.")
+
+System(horalis, "Horalis", "Sistema de agendamento de consultas para clínicas pequenas e médias (monolito Laravel).")
+
+System_Ext(whatsapp, "Meta WhatsApp Cloud API", "Envio de mensagens — lembrete de consulta (template, API v18.0).")
+System_Ext(twilio, "Twilio", "API de SMS — canal de fallback dos lembretes.")
+System_Ext(smtp, "Provedor de e-mail (SMTP)", "Transporte genérico de e-mail do framework (ex.: redefinição de senha). Não é mais canal de lembrete.")
+System_Ext(aws, "AWS (S3 / RDS / ElastiCache)", "Infraestrutura gerenciada em produção: anexos no S3, PostgreSQL no RDS e Redis no ElastiCache.")
+
+Rel(recepcao, horalis, "Usa o painel web (Blade)", "HTTPS")
+Rel(paciente, horalis, "Consulta horários livres e agenda/cancela consultas", "HTTPS / REST /api/v1")
+Rel(horalis, whatsapp, "Envia lembrete de consulta", "HTTPS / Cloud API v18.0")
+Rel(horalis, twilio, "Envia lembrete SMS (fallback)", "HTTPS / API Twilio")
+Rel(horalis, smtp, "Envia e-mails genéricos do framework", "SMTP")
+Rel(horalis, aws, "Grava anexos no S3; usa RDS (Postgres) e ElastiCache (Redis) em produção", "HTTPS / SQL")
+
+@enduml

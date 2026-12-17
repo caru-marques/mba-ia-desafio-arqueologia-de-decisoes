@@ -1,0 +1,43 @@
+' C4 — Nível 2 (Containers) — Horalis (retrato do HEAD)
+' Fonte: docker-compose.yml (7 contêineres), docker/Dockerfile, docker/nginx/default.conf, docs/HLD.md.
+' Em produção, postgres/redis/s3 rodam como RDS/ElastiCache/S3 (AWS) — ADR-007.
+@startuml horalis-c2
+!include <C4/C4_Container>
+
+title Diagrama de Containers (C2) — Horalis (estado atual)
+
+LAYOUT_TOP_DOWN()
+SHOW_LEGEND()
+
+Person(recepcao, "Recepção e profissionais", "Equipe da clínica.")
+Person(paciente, "Paciente", "Paciente pelo app.")
+
+System_Ext(whatsapp, "Meta WhatsApp Cloud API", "Envio de lembretes de consulta.")
+System_Ext(twilio, "Twilio", "SMS de fallback.")
+
+System_Boundary(horalis, "Horalis") {
+    Container(nginx, "nginx", "nginx 1.27.5", "Web server / proxy reverso. Serve public/ e roteia PHP para o app.")
+    Container(app, "app", "PHP 8.2 + Laravel 10 (PHP-FPM)", "Monolito: painel web (Blade) e API REST /api/v1. Roda migrate/seed no entrypoint.")
+    Container(worker, "worker", "PHP 8.2 + Laravel Queue", "Consome a fila notificacoes e envia lembretes (WhatsApp/SMS).")
+    Container(scheduler, "scheduler", "PHP 8.2 + Laravel Scheduler", "Executa lembretes:enfileirar a cada 10 minutos.")
+    ContainerDb(postgres, "postgres", "PostgreSQL 16.15", "Banco relacional (schema único + tenant_id). Em produção: RDS.")
+    ContainerDb(redis, "redis", "Redis 7.2", "Cache, sessão e fila. Em produção: ElastiCache.")
+    ContainerDb(s3, "s3", "S3 (dev: adobe/s3mock)", "Armazenamento de anexos (bucket horalis-anexos). Em produção: AWS S3.")
+}
+
+Rel(recepcao, nginx, "Usa o painel web", "HTTPS (8080:80)")
+Rel(paciente, nginx, "Usa a API REST", "HTTPS / REST /api/v1")
+Rel(nginx, app, "Encaminha requisições PHP", "fastcgi (app:9000)")
+
+Rel(app, postgres, "Lê/grava dados", "SQL / TCP 5432 (pdo_pgsql)")
+Rel(app, redis, "Cache e sessão", "Redis")
+Rel(app, s3, "Grava anexos e gera URL pré-assinada", "S3 API / HTTPS")
+
+Rel(scheduler, postgres, "Lê agendamentos das próximas 24h por tenant", "SQL")
+Rel(scheduler, redis, "Despacha jobs de lembrete", "Redis")
+
+Rel(worker, redis, "Consome a fila notificacoes", "Redis")
+Rel(worker, whatsapp, "Envia lembrete de consulta", "HTTPS / Cloud API v18.0")
+Rel(worker, twilio, "Envia lembrete SMS (fallback)", "HTTPS / API Twilio")
+
+@enduml

@@ -177,14 +177,14 @@ Conferência do conjunto (todas as 6 verificações passam):
 
 ## 6. Fase 5 — C4 do estado atual (`docs/c4/`)
 
-- [ ] Um arquivo PlantUML por nível, com o nível no nome: `horalis-c1.puml`, `horalis-c2.puml`, `horalis-c3.puml`.
-- [ ] Usar a **biblioteca C4 do PlantUML** (`!include <C4/...>` ou inclusão equivalente do C4-PlantUML).
-- [ ] **C1 (contexto):** pessoas e sistemas externos com que a Horalis se relaciona **hoje** (ex.: recepção/profissionais, pacientes via app, provedor de e-mail, Twilio/SMS, Meta/WhatsApp, AWS).
-- [ ] **C2 (containers):** todos os containers que existem **hoje**, com a **tecnologia/protocolo** de cada relação (ex.: nginx → PHP-FPM/Laravel, Postgres, Redis, worker, scheduler, S3). Nenhum container que existe fica de fora.
-- [ ] **C3 (componentes do container da aplicação):** componentes do Laravel (Controllers, Middleware, Models, Jobs, Commands, Canais, Tenancy, Criptografia).
-- [ ] Nenhum dos três mostra o que **deixou de existir** (ex.: mailhog do compose antigo, minio, VPS, schema-per-tenant como atual).
-- [ ] **Compilar cedo e sempre:** baixar o `plantuml.jar` das releases oficiais e rodar `java -jar plantuml.jar -checkonly "docs/c4/*.puml"` assim que o primeiro nível estiver pronto (e não deixar para o fim).
-- [ ] No final, o `-checkonly` termina com **código 0**.
+- [x] Um arquivo PlantUML por nível, com o nível no nome: `horalis-c1.puml`, `horalis-c2.puml`, `horalis-c3.puml`.
+- [x] Usar a **biblioteca C4 do PlantUML** (`!include <C4/...>` ou inclusão equivalente do C4-PlantUML).
+- [x] **C1 (contexto):** pessoas e sistemas externos com que a Horalis se relaciona **hoje** (ex.: recepção/profissionais, pacientes via app, provedor de e-mail, Twilio/SMS, Meta/WhatsApp, AWS).
+- [x] **C2 (containers):** todos os containers que existem **hoje**, com a **tecnologia/protocolo** de cada relação (ex.: nginx → PHP-FPM/Laravel, Postgres, Redis, worker, scheduler, S3). Nenhum container que existe fica de fora.
+- [x] **C3 (componentes do container da aplicação):** componentes do Laravel (Controllers, Middleware, Models, Jobs, Commands, Canais, Tenancy, Criptografia).
+- [x] Nenhum dos três mostra o que **deixou de existir** (ex.: mailhog do compose antigo, minio, VPS, schema-per-tenant como atual).
+- [x] **Compilar cedo e sempre:** baixar o `plantuml.jar` das releases oficiais e rodar `java -jar plantuml.jar -checkonly "docs/c4/*.puml"` assim que o primeiro nível estiver pronto (e não deixar para o fim).
+- [x] No final, o `-checkonly` termina com **código 0**.
 
 ---
 
