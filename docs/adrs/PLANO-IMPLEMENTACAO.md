@@ -158,10 +158,10 @@ Conferência do conjunto (todas as 6 verificações passam):
 
 ## 4. Fase 3 — Índice e linha do tempo (`docs/adrs/README.md`)
 
-- [ ] Lista **todas** as ADRs em ordem, cada uma com: número, título, status, data e link.
-- [ ] Diagrama **Mermaid** das relações que **renderiza no GitHub**.
-- [ ] Toda relação declarada nos metadados aparece no diagrama (uma seta por par basta) — e **nenhuma seta** do diagrama deixa de existir nos metadados (sem seta inventada).
-- [ ] Lista de **pelo menos 4 candidatos avaliados que não viraram ADR**, cada um com **evidência** (hash ou rastro) e justificativa pela **regra dos 3 Es** (Estrutural, Evidente, Estável).
+- [x] Lista **todas** as ADRs em ordem, cada uma com: número, título, status, data e link.
+- [x] Diagrama **Mermaid** das relações que **renderiza no GitHub**.
+- [x] Toda relação declarada nos metadados aparece no diagrama (uma seta por par basta) — e **nenhuma seta** do diagrama deixa de existir nos metadados (sem seta inventada).
+- [x] Lista de **pelo menos 4 candidatos avaliados que não viraram ADR**, cada um com **evidência** (hash ou rastro) e justificativa pela **regra dos 3 Es** (Estrutural, Evidente, Estável).
 
 ---
 
