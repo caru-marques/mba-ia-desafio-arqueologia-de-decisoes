@@ -167,11 +167,11 @@ Conferência do conjunto (todas as 6 verificações passam):
 
 ## 5. Fase 4 — HLD do estado atual (`docs/HLD.md`)
 
-- [ ] Cobrir as seções do curso: **objetivo técnico**, **arquitetura geral**, **componentes**, **fluxo de requisição**, **modelo de dados**, **interfaces públicas**, **escalabilidade**, **segurança**, **observabilidade** e **riscos**.
-- [ ] Retratar **o HEAD** conferido no código: nenhum mecanismo/componente/tecnologia que deixou de existir aparece como atual, e **nenhum container que existe hoje fica de fora**.
-- [ ] Linkar as **ADRs vigentes** das escolhas que descreve.
-- [ ] Riscos e problemas detectados vão para a **seção de riscos** (não para as ADRs).
-- [ ] Conferir contra `docker-compose.yml` (nginx, app, worker, scheduler, postgres, redis, s3), `config/` (cache/queue/session/filesystems/sentry/lembretes), `routes/` (web + api), `database/migrations/` e `app/` (Agenda, Lembretes, Anexos, Criptografia, Tenancy, Models).
+- [x] Cobrir as seções do curso: **objetivo técnico**, **arquitetura geral**, **componentes**, **fluxo de requisição**, **modelo de dados**, **interfaces públicas**, **escalabilidade**, **segurança**, **observabilidade** e **riscos**.
+- [x] Retratar **o HEAD** conferido no código: nenhum mecanismo/componente/tecnologia que deixou de existir aparece como atual, e **nenhum container que existe hoje fica de fora**.
+- [x] Linkar as **ADRs vigentes** das escolhas que descreve.
+- [x] Riscos e problemas detectados vão para a **seção de riscos** (não para as ADRs).
+- [x] Conferir contra `docker-compose.yml` (nginx, app, worker, scheduler, postgres, redis, s3), `config/` (cache/queue/session/filesystems/sentry/lembretes), `routes/` (web + api), `database/migrations/` e `app/` (Agenda, Lembretes, Anexos, Criptografia, Tenancy, Models).
 
 ---
 
