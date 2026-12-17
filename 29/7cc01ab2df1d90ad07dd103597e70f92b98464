@@ -1,0 +1,38 @@
+docs/adrs/PLANO-IMPLEMENTACAO.md
+  s_132e20ae4cbc20::t_faf94601e8cdec 213,215-219
+  s_132e20ae4cbc20::t_d38d9e2164a489 255-259,261
+  s_132e20ae4cbc20::t_b5b8bbd1918b64 193,195-210
+  s_dee30128838b3a::t_75c6336229fd2f 34-35,38-51
+  s_dee30128838b3a::t_3fda93be69c9a9 1-33,36-37,52-65,72-74,79-188,190,192,194,212,214,220,222,232-245
+  s_132e20ae4cbc20::t_9c27fd0d56ccf2 75-78
+  s_132e20ae4cbc20::t_8f7f996a7eb526 211
+  s_132e20ae4cbc20::t_18988bd4968bf4 66-71
+  s_132e20ae4cbc20::t_2bb9c78f398cb6 246-254,262
+  s_132e20ae4cbc20::t_0e7b49c473c037 221,223-231
+  s_132e20ae4cbc20::t_46703758544e26 189,191
+  s_132e20ae4cbc20::t_9afa95a07305b5 260
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "297cc01ab2df1d90ad07dd103597e70f92b98464",
+  "prompts": {},
+  "sessions": {
+    "s_132e20ae4cbc20": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a43b5c4c-a0a5-437a-9e0c-80c0dff75c27",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    },
+    "s_dee30128838b3a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a86eb3f3-0de4-46fd-a55c-8244ace69919",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
