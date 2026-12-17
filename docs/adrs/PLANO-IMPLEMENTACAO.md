@@ -190,12 +190,12 @@ Conferência do conjunto (todas as 6 verificações passam):
 
 ## 7. Fase 6 — README do processo (raiz)
 
-- [ ] Substituir o enunciado pela **história do trabalho** (pode manter link para o enunciado original).
-- [ ] Listar as **ferramentas de IA usadas e o papel de cada uma**.
-- [ ] Descrever **como organizou o trabalho**: em que ordem investigou as fontes e produziu cada parte da entrega.
-- [ ] Mostrar **pelo menos 2 prompts** que escreveu/adaptou, **em blocos de código**.
-- [ ] Descrever **pelo menos 2 erros concretos da IA** que você pegou, com a **evidência** que denunciou cada erro e a **correção** feita.
-- [ ] Explicar **onde está cada parte da entrega** e a **ordem sugerida de leitura**.
+- [x] Substituir o enunciado pela **história do trabalho** (pode manter link para o enunciado original).
+- [x] Listar as **ferramentas de IA usadas e o papel de cada uma**.
+- [x] Descrever **como organizou o trabalho**: em que ordem investigou as fontes e produziu cada parte da entrega.
+- [x] Mostrar **pelo menos 2 prompts** que escreveu/adaptou, **em blocos de código**.
+- [x] Descrever **pelo menos 2 erros concretos da IA** que você pegou, com a **evidência** que denunciou cada erro e a **correção** feita.
+- [x] Explicar **onde está cada parte da entrega** e a **ordem sugerida de leitura**.
 
 ---
 
