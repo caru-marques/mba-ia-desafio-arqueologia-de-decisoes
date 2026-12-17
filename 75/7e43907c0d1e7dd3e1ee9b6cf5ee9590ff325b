@@ -1,0 +1,25 @@
+docs/c4/horalis-c2.puml
+  s_19a5436f98b8cd::t_813a25e3db387a 1-43
+docs/c4/horalis-c3.puml
+  s_19a5436f98b8cd::t_d271928b1b94ec 1-61
+docs/c4/horalis-c1.puml
+  s_19a5436f98b8cd::t_5d6e8cb0befe5a 1-28
+docs/adrs/PLANO-IMPLEMENTACAO.md
+  s_19a5436f98b8cd::t_9ffc6f8fc460c5 180-187
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "757e43907c0d1e7dd3e1ee9b6cf5ee9590ff325b",
+  "prompts": {},
+  "sessions": {
+    "s_19a5436f98b8cd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37a531d6-552d-460e-aca0-64631a249029",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
