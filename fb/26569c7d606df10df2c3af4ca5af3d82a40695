@@ -1,0 +1,21 @@
+docs/adrs/PLANO-IMPLEMENTACAO.md
+  s_a7ba0f8a8d78c1::t_bbbf877071640c 161-164
+docs/adrs/README.md
+  s_a7ba0f8a8d78c1::t_660de9f9d39bc9 1-93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fb26569c7d606df10df2c3af4ca5af3d82a40695",
+  "prompts": {},
+  "sessions": {
+    "s_a7ba0f8a8d78c1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9f093508-15a0-4139-8427-d389584f9aee",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
